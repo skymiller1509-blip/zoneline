@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "zoneline",
+      "front_man": "desk_assistant",
+      "aliases": [
+        "zoneline",
+        "desk_assistant"
+      ],
+      "url": "zoneline"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
