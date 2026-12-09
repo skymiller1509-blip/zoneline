@@ -1,0 +1,257 @@
+/* Zoneline: an editorial "departure board" for deadlines. No web fonts and no
+   third-party files: system fonts only. */
+:root {
+  --ink: #14213d;
+  --ink-soft: #33415c;
+  --navy: #1d3557;
+  --navy-dark: #12243d;
+  --rust: #b23a1e;
+  --rust-soft: #fbe9e3;
+  --paper: #f6f3ec;
+  --paper-deep: #ece6d9;
+  --surface: #ffffff;
+  --line: #e3ddd0;
+  --line-strong: #cfc6b3;
+  --muted: #5b6472;
+  --ok: #2a7f62;
+  --focus: #e9a23b;
+  --shadow: 0 1px 2px rgba(20, 33, 61, .06), 0 8px 24px rgba(20, 33, 61, .07);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 16px/1.55 var(--sans); color: var(--ink); background: var(--paper); }
+a { color: var(--navy); text-underline-offset: 3px; }
+a:hover { color: var(--rust); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0; }
+code { font-family: var(--mono); font-size: .9em; background: var(--paper-deep); padding: 1px 6px; border-radius: 6px; }
+.small { font-size: .88rem; }
+.muted { color: var(--muted); }
+
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 14px clamp(16px, 4vw, 48px);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; font: 700 1.2rem var(--serif); color: var(--ink); text-decoration: none; }
+.brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; color: #fff; background: var(--navy); font-size: 1.1rem; }
+nav { display: flex; gap: 6px; flex-wrap: wrap; }
+nav a { padding: 6px 14px; border-radius: 999px; color: var(--ink-soft); text-decoration: none; font-weight: 600; font-size: .95rem; }
+nav a:hover { background: var(--paper-deep); color: var(--ink); }
+nav a[href="#assistant"] { color: #fff; background: var(--navy); }
+nav a[href="#assistant"]:hover { background: var(--navy-dark); color: #fff; }
+
+main { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) 48px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: 40px; align-items: end; padding: 56px 0 36px; }
+.eyebrow { margin: 0 0 12px; font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--rust); }
+.hero h1 { font-size: clamp(2.4rem, 5.5vw, 4.1rem); letter-spacing: -.01em; }
+.hero h1 em { font-style: italic; color: var(--navy); }
+.lede { max-width: 56ch; margin: 18px 0 0; font-size: 1.08rem; color: var(--ink-soft); }
+.clock-card { padding: 22px 24px; border-radius: 22px; color: #fff; background: var(--navy); box-shadow: var(--shadow); }
+.clock-card h2 { font: 700 .78rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #c9d3e3; }
+.clock-zone { margin: 10px 0 2px; font: 600 1.5rem var(--serif); }
+.clock-now { margin: 0 0 16px; font: .92rem var(--mono); color: #dbe3ef; }
+.clock-card label { display: block; margin-bottom: 6px; font-size: .85rem; color: #c9d3e3; }
+.clock-card select { width: 100%; }
+
+select, input[type="number"] {
+  padding: 9px 12px; border: 1.5px solid var(--line-strong); border-radius: 12px;
+  font: inherit; color: var(--ink); background: var(--surface);
+}
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+.primary { width: 100%; margin-top: 14px; padding: 12px 18px; border: 0; border-radius: 999px; color: #fff; background: var(--navy); font-weight: 700; }
+.primary:hover:not(:disabled) { background: var(--navy-dark); }
+.link-button { padding: 4px 6px; border: 0; background: none; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.link-button:hover { color: var(--rust); }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
+.board-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.board-top h2 { font-size: 1.8rem; }
+.board-count { margin: 0; font: .9rem var(--mono); color: var(--muted); }
+.filters { margin: 18px 0 20px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.filter-row { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end; }
+.filter-row label { display: grid; gap: 6px; font-size: .85rem; font-weight: 600; color: var(--ink-soft); }
+.filter-row input { width: 150px; }
+.filter-row select, .filter-row input { font-weight: 400; }
+fieldset { margin: 14px 0 0; padding: 0; border: 0; }
+legend { margin-bottom: 8px; font-size: .85rem; font-weight: 600; color: var(--ink-soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1.5px solid var(--line-strong); border-radius: 999px; font: .85rem var(--mono); cursor: pointer; }
+.chip:has(input:checked) { color: #fff; border-color: var(--navy); background: var(--navy); }
+.chip input { accent-color: var(--rust); margin: 0; }
+
+.cards { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.card { position: relative; padding: 22px 24px 18px; border: 1px solid var(--line); border-left: 6px solid var(--navy); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+.card--soon { border-left-color: var(--rust); }
+.card-head { display: grid; gap: 4px; }
+.countdown { justify-self: start; margin: 0 0 6px; padding: 3px 10px; border-radius: 999px; font: 700 .8rem var(--mono); color: var(--navy); background: #e6ecf5; }
+.card--soon .countdown { color: var(--rust); background: var(--rust-soft); }
+.card h3 { font-size: 1.35rem; }
+.organizer { margin: 0; color: var(--muted); font-size: .92rem; }
+.summary { margin: 12px 0; color: var(--ink-soft); }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0 0 12px; font-size: .93rem; }
+.facts dt { font-weight: 700; color: var(--muted); }
+.facts dd { margin: 0; }
+.facts dt:first-of-type + dd { font: 700 .95rem var(--mono); color: var(--ink); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+.tags li { padding: 2px 9px; border-radius: 6px; font: .78rem var(--mono); color: var(--ink-soft); background: var(--paper-deep); }
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.card-foot a { font-weight: 600; }
+.save { padding: 7px 18px; border: 1.5px solid var(--navy); border-radius: 999px; color: var(--navy); background: var(--surface); font-weight: 700; }
+.save:hover { color: #fff; background: var(--navy); }
+.save.saved { color: #fff; border-color: var(--ok); background: var(--ok); }
+.card-note { margin: 10px 0 0; font-size: .82rem; color: var(--muted); }
+.board-empty { padding: 24px; border: 1px dashed var(--line-strong); border-radius: 18px; color: var(--muted); text-align: center; }
+
+.side { position: sticky; top: 84px; display: grid; gap: 16px; }
+.panel { padding: 20px 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+.panel h2 { margin-bottom: 10px; font-size: 1.3rem; }
+.panel label { display: block; margin: 12px 0 6px; font-size: .85rem; font-weight: 600; color: var(--ink-soft); }
+.panel select { width: 100%; }
+.shortlist { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.shortlist li { display: flex; justify-content: space-between; align-items: start; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--paper); font-size: .9rem; }
+.works-with p { margin: 0; color: var(--ink-soft); font-size: .93rem; }
+
+.for-agents { margin-top: 56px; padding: 26px 28px; border-radius: 22px; color: #e8edf5; background: var(--ink); }
+.for-agents h2 { color: #fff; font-size: 1.5rem; margin-bottom: 10px; }
+.for-agents a { color: #ffd8a8; }
+.for-agents code { color: #fff; background: rgba(255, 255, 255, .12); }
+.agent-files { margin: 12px 0 0; padding-left: 20px; }
+footer { max-width: 1180px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 48px) 48px; color: var(--muted); border-top: 1px solid var(--line); }
+
+@media (max-width: 900px) {
+  .hero, .layout { grid-template-columns: 1fr; }
+  .side { position: static; }
+}
+@media (max-width: 600px) {
+  .topbar { position: static; padding: 12px 16px; }
+  nav a { padding: 4px 10px; font-size: .9rem; }
+  .hero { padding-top: 32px; gap: 24px; }
+  .card { padding: 18px 16px 14px; }
+  .facts { grid-template-columns: 1fr; gap: 0; }
+  .facts dd { margin-bottom: 6px; }
+}
+.source-link { font-size: .82rem; font-weight: 400; color: var(--muted); }
+
+/* ---------- Assistant ---------- */
+.assistant h2 { font-size: 1.8rem; }
+.assistant > p { max-width: 70ch; color: var(--ink-soft); }
+.assistant-note { color: var(--muted); font-size: .92rem; }
+#assistant-status { display: inline-block; padding: 6px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); font-size: .9rem; font-weight: 600; color: var(--ink-soft); }
+.assistant-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; }
+.assistant-tools > [data-ns-slot="agents"] { flex: 1 1 320px; }
+#agent-app:not(.ns-composed-app) .assistant-settings { display: none; }
+#agent-app .assistant-settings { flex: none; margin-left: auto; }
+#agent-app .assistant-settings[open] { flex-basis: 100%; }
+#agent-app .assistant-settings > summary { width: max-content; margin-left: auto; padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--ink-soft); background: var(--surface); cursor: pointer; }
+#agent-app .assistant-settings[open] > summary { color: #fff; border-color: var(--ink); background: var(--ink); }
+#agent-app .assistant-settings [data-ns-slot="settings"] { margin-top: 10px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+#agent-app .ns-title { font-family: var(--serif); font-size: 1.25rem; }
+#agent-app .ns-chat { border-radius: 18px; }
+#agent-app .ns-msg.user { border-radius: 16px 16px 4px 16px; }
+#agent-app .ns-msg.bot { border-radius: 16px 16px 16px 4px; }
+
+/* ---------- From the agentify-website skill (templates/assistant.css), in this site's colors ---------- */
+/* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
+.assistant { margin-top: 56px; }
+
+/* The runtime reads these variables for its chat, settings and agent panels.
+   The chat background below also uses --ns-bg. White text sits on --ns-primary (the
+   visitor's messages, Send, and the chat form and settings buttons) and on --ns-accent
+   (Send while a turn is steered), so give both at least 4.5:1 contrast with white.
+   --ns-accent also underlines the chat header. */
+#agent-app {
+  --ns-font: var(--sans);
+  --ns-bg: #ffffff;
+  --ns-fg: var(--ink);
+  --ns-primary: var(--navy);
+  --ns-accent: var(--rust);
+  --ns-border: var(--line);
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: var(--paper);
+  --ns-muted: var(--muted);
+  margin-top: 20px;
+}
+
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Set the height once the runtime has mounted the chat, so a failed load leaves no
+   empty box. */
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 640px; margin-top: 14px; }
+/* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
+   --ns-bg, or bot replies lose their bubble. */
+#agent-app .ns-chat { background: var(--ns-bg); }
+
+/* Site-wide form rules often stretch the runtime's own controls. Undo them here. */
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+/* Site label rules add margins and bold text, and the inputs inside the labels inherit
+   the weight. */
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+/* Chat forms label radio groups with a legend, so site legend fonts would reach them. */
+#agent-app .ns-w-label { font-family: inherit; }
+/* Site label rules add margins to chat form fields and make their options bold. */
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+/* The runtime sizes radio and multi-choice options but not the checkbox label. */
+#agent-app .ns-w-toggle { font-size: 13px; }
+/* The runtime spaces its buttons with gap. A site's button margin pushes Send below the input. */
+#agent-app button { margin: 0; }
+/* Chat choices are buttons with a light background. A site's button color can hide their
+   titles. */
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+/* A site's button:hover background also reaches the runtime's plain buttons, behind
+   their dark text. Keep the runtime's own backgrounds. */
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+/* The runtime's message rule hides the partner consent card's own background, and its
+   Decline label then has too little contrast. */
+#agent-app .ns-consent { background: #fffbeb; }
+/* While a consent card waits, the status line above it already says "Contacting", though
+   nothing has been sent. Hide it until the visitor answers. */
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+/* Long links in a reply would run out of the bubble on a phone. "anywhere" would also
+   let the consent card's buttons shrink and split their labels. */
+#agent-app .ns-msg { overflow-wrap: break-word; }
+/* On a phone the consent card is too narrow for its three buttons in one row, and
+   "Always allow" breaks onto two lines. Keep each label whole and wrap the row. */
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+/* site.js and the runtime add their confirmation dialogs to <body>, outside #agent-app.
+   Site h2 rules reach the heading, and the two buttons touch. A right margin keeps
+   wrapped buttons lined up on the left. */
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog button { margin-right: 8px; }
+/* site.js's dialog: the details in two columns, and a plain decline button, so the two
+   choices do not look the same. */
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
+
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+  /* On a phone, each detail goes under its label, so an email is not split. */
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
+}
